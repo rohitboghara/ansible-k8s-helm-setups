@@ -1,0 +1,36 @@
+---
+- name: Docker Package Remove
+  dnf:
+    name: "{{ docker_redhat_package_remove }}"
+    state: absent
+  when: ansible_os_family == "RedHat"
+- name: Install dnf-plugins-core
+  command: dnf -y install dnf-plugins-core
+- name: repository Install
+  command: dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
+  when: ansible_os_family == "RedHat"
+  args:
+    creates: /etc/yum.repos.d/docker-ce.repo
+- name: add GPG key
+  apt_key:
+    url: https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}/gpg
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: docker Package Install
+  package:
+    name: "{{ docker_debian_package }}"
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Docker Package Install
+  dnf:
+    name: "{{ docker_redhat_package }}"
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Docker service Start
+  service:
+    name: docker
+    state: started
+

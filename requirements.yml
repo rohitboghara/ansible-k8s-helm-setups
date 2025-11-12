@@ -1,0 +1,19 @@
+---
+collections:
+  # For Kubernetes management
+  - name: community.kubernetes
+
+  # For Docker management
+  - name: community.docker
+    version: ">=4.8.2"
+
+  # Optional: For system and OS configuration
+  - name: ansible.posix
+  - name: community.general
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+
+>>>>>>> 3d329b5 (add requirement file)
+>>>>>>> 65fa21a (add test.yml and helm docker and k8s install)

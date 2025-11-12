@@ -1,0 +1,9 @@
+---
+- name: Install helm
+  command: curl -L https://mirror.openshift.com/pub/openshift-v4/clients/helm/latest/helm-linux-amd64 -o /usr/local/bin/helm
+
+- name: Make the binary file executable
+  file:
+    path: /usr/local/bin/helm
+    mode: '0755'
+

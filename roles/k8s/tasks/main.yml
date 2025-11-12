@@ -1,0 +1,42 @@
+---
+- name: File create kubernetes setup
+  file:
+    path: /root/k8s-setups
+    state: directory
+
+- name: Copy Bash Script 
+  copy:
+    src: kind-install.sh
+    dest: /root/k8s-setups
+    mode: "0776"
+- name: Copy Kubectl File
+  copy:
+    src: kubectl-install.sh
+    dest: /root/k8s-setups
+    mode: "0776"
+- name: kind install 
+  command: bash /root/k8s-setups/kind-install.sh
+  args:
+    creates: /usr/local/bin/kind
+- name: kubectl install
+  command: bash /root/k8s-setups/kubectl-install.sh
+  args:
+     creates: /usr/local/bin/kubectl
+- name: Docker service Start
+  service:
+    name: docker
+    state: started
+- name: Copy config file
+  copy:
+    src: config.yml
+    dest: /root/k8s-setups/config.yml
+    mode: "0776"
+- name: Check if Kind cluster exists
+  command: /usr/local/bin/kind get clusters
+  register: cluster_list
+  changed_when: false
+  failed_when: false
+
+- name: nodes create
+  command: /usr/local/bin/kind create cluster --name=my-k8s --config=/root/k8s-setups/config.yml 
+  when: "'my-k8s' not in cluster_list.stdout"

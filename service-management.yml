@@ -1,0 +1,50 @@
+---
+- name: Service Management
+  hosts: k8s
+  become: true
+  vars_prompt:
+    - name: action
+      prompt: |
+        Choose Action:
+          1) Start Docker
+          2) Stop Docker
+          3) Restart Docker
+          4) Remove Kubernets Nodes
+          5) Create Kubernents Nodes
+          6) Show Nodes
+          7) Exit
+      private: no
+  tasks:
+    - name: Start Docker
+      service:
+        name: Docker
+        state: started
+      when: action == "1"
+    - name: Stop Docker
+      service:
+        name: docker
+        state: stopped
+      when: action == "2"
+    - name: Restart Docker
+      service:
+        name: docker
+        state: restarted
+      when: action == "3"
+    - name: Remove Kubernents Nodes
+      command: /usr/local/bin/kind delete cluster --name=my-k8s 
+      when: action == "4"
+    - name: Create Kubernents Nodes
+      command: /usr/local/bin/kind create cluster --name=my-k8s --config=/root/k8s-setups/config.yml 
+      when: action == "5"
+    - name: Show Nodes
+      command: /usr/local/bin/kind get clusters
+      register: k8s_nodes
+    - name: Display Nodes 
+      debug:
+        var: k8s_nodes.stdout_lines
+      when: action == "6"
+    - name: Exit
+      debug:
+        msg: "No action executed."
+      when: action == "7"
+

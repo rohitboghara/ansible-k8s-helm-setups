@@ -1,0 +1,10 @@
+- name: Rolles Start
+  hosts: k8s
+  become: true
+  roles:
+    - docker 
+    - k8s
+<<<<<<< HEAD
+=======
+    - helm
+>>>>>>> 65fa21a (add test.yml and helm docker and k8s install)
